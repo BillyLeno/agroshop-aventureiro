@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Prévia de catálogo online da Agroshop Aventureiro, em Joinville/SC: rações a granel, pet, jardim e agropecuária, com pedido pelo WhatsApp." />
+<link rel="icon" href="data:," />
+<title>Agroshop Aventureiro — prévia de catálogo online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#f3f7ee;
+    --bg-soft:#e8f1dd;
+    --surface:#ffffff;
+    --surface-2:#fbfdf8;
+    --ink:#17301f;
+    --muted:#5b6f5e;
+    --line:#d8e4cb;
+    --green:#166534;
+    --green-deep:#0f4a27;
+    --green-bright:#22a35a;
+    --orange:#f26d1d;
+    --orange-deep:#d9540d;
+    --orange-soft:#fff0e4;
+    --shadow:0 18px 45px rgba(23,70,38,.13);
+    --radius:22px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c1a11;
+      --bg-soft:#122619;
+      --surface:#152a1b;
+      --surface-2:#193120;
+      --ink:#eef7ea;
+      --muted:#aec3ae;
+      --line:#2a4632;
+      --green:#2f9e5f;
+      --green-deep:#0a2e18;
+      --green-bright:#4ade80;
+      --orange:#fb8434;
+      --orange-deep:#f26d1d;
+      --orange-soft:#38220f;
+      --shadow:0 18px 45px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  a{color:inherit}
+  button,input{font:inherit}
+  button,[role="button"]{min-height:2.25rem}
+  :focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:8px}
+  .wrap{width:min(1160px,100% - 2.5rem);margin-inline:auto}
+  h1,h2,h3{font-family:"Bricolage Grotesque","Public Sans",sans-serif;line-height:1.05;margin:0;letter-spacing:-.01em}
+  p{margin:0}
+  svg.icon{width:1.35em;height:1.35em;flex:none;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+  /* Faixa de prévia */
+  .preview-bar{
+    background:var(--green-deep);color:#e9f6e4;text-align:center;
+    font-size:.82rem;font-weight:600;padding:.5rem 1rem;
+  }
+  .preview-bar strong{color:#ffb37a}
+
+  /* Cabeçalho */
+  header.site{
+    position:sticky;top:0;z-index:40;
+    background:color-mix(in srgb,var(--bg) 88%,transparent);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .site-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+  .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;margin-right:auto;min-height:44px}
+  .brand-mark{
+    width:46px;height:46px;border-radius:14px;flex:none;display:grid;place-items:center;
+    background:linear-gradient(140deg,var(--green-bright),var(--green-deep));color:#fff;
+    box-shadow:0 8px 18px rgba(22,101,52,.35);
+  }
+  .brand-mark svg{width:27px;height:27px;fill:currentColor;stroke:none}
+  .art-ico svg,.card-ico svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .brand-name{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.12rem;line-height:1.1}
+  .brand-name span{color:var(--orange-deep)}
+  .brand-sub{font-size:.76rem;color:var(--muted);font-weight:600}
+  nav.main{display:flex;gap:.25rem}
+  nav.main a{
+    text-decoration:none;font-weight:700;font-size:.92rem;padding:.55rem .8rem;border-radius:999px;
+    display:inline-flex;align-items:center;min-height:40px;
+  }
+  nav.main a:hover{background:var(--bg-soft);color:var(--green)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+    font-weight:800;text-decoration:none;border-radius:999px;border:0;cursor:pointer;
+    padding:.8rem 1.35rem;font-size:.98rem;min-height:48px;
+    transition:transform .15s ease,background .15s ease,box-shadow .15s ease;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-whats{background:var(--orange);color:#fff;box-shadow:0 10px 24px rgba(242,109,29,.35)}
+  .btn-whats:hover{background:var(--orange-deep)}
+  .btn-ghost{background:var(--surface);color:var(--green);border:2px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--green-bright)}
+  .btn-small{padding:.55rem 1rem;min-height:42px;font-size:.9rem}
+  header .btn-whats{padding:.6rem 1.1rem;min-height:44px}
+
+  /* Hero */
+  .hero{position:relative;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background:
+      radial-gradient(560px 340px at 88% -10%,color-mix(in srgb,var(--orange) 22%,transparent),transparent 65%),
+      radial-gradient(640px 420px at -12% 110%,color-mix(in srgb,var(--green-bright) 20%,transparent),transparent 65%);
+  }
+  .hero-grid{
+    position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:2.5rem;
+    align-items:center;padding:3.4rem 0 3.8rem;
+  }
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:.45rem;background:var(--surface);
+    border:1.5px solid var(--line);border-radius:999px;padding:.35rem .85rem;
+    font-size:.85rem;font-weight:700;color:var(--green);margin-bottom:1.1rem;
+  }
+  .hero-badge .dot{width:9px;height:9px;border-radius:50%;background:var(--green-bright);box-shadow:0 0 0 4px color-mix(in srgb,var(--green-bright) 25%,transparent)}
+  .hero h1{font-size:clamp(2.5rem,6vw,4.3rem);font-weight:800}
+  .hero h1 .accent{color:var(--orange-deep)}
+  .hero h1 .leaf-word{color:var(--green)}
+  .hero-lead{margin-top:1.1rem;font-size:1.13rem;color:var(--muted);max-width:34rem}
+  .hero-lead strong{color:var(--ink)}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.7rem}
+  .hero-facts{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.6rem;list-style:none;padding:0}
+  .hero-facts li{
+    display:inline-flex;align-items:center;gap:.45rem;background:var(--surface);
+    border:1.5px solid var(--line);border-radius:999px;padding:.42rem .85rem;
+    font-size:.87rem;font-weight:700;
+  }
+  .hero-facts .icon{color:var(--orange-deep)}
+
+  /* Painel visual do hero */
+  .hero-art{
+    position:relative;border-radius:32px;min-height:430px;overflow:hidden;
+    background:linear-gradient(155deg,var(--green) 0%,var(--green-deep) 78%);
+    box-shadow:var(--shadow);color:#fff;
+  }
+  .hero-art .rings{position:absolute;inset:0;opacity:.16}
+  .hero-art .big-paw{
+    position:absolute;width:340px;height:340px;right:-70px;bottom:-90px;
+    color:#ffffff;fill:#ffffff;stroke:none;opacity:.14;transform:rotate(-14deg);
+  }
+  .art-card{
+    position:absolute;background:var(--surface);color:var(--ink);border-radius:18px;
+    padding:.95rem 1.05rem;box-shadow:0 16px 34px rgba(6,40,20,.28);
+    display:flex;gap:.8rem;align-items:center;max-width:270px;
+  }
+  .art-card .art-ico{
+    width:48px;height:48px;border-radius:14px;flex:none;display:grid;place-items:center;
+    background:var(--orange-soft);color:var(--orange-deep);
+  }
+  .art-card .art-ico svg{width:27px;height:27px}
+  .art-card.green .art-ico{background:var(--bg-soft);color:var(--green)}
+  .art-card h3{font-size:1rem}
+  .art-card p{font-size:.83rem;color:var(--muted);line-height:1.4}
+  .art-card.a{top:34px;left:30px}
+  .art-card.b{top:158px;right:26px}
+  .art-card.c{bottom:104px;left:38px}
+  .art-slogan{
+    position:absolute;right:26px;bottom:30px;text-align:right;
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:1.05rem;line-height:1.25;
+  }
+  .art-slogan span{display:block;color:#ffb37a;font-size:.85rem;font-weight:600}
+
+  /* Seções */
+  section.block{padding:3.6rem 0}
+  .section-head{max-width:44rem;margin-bottom:2rem}
+  .section-head h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800}
+  .section-head h2 .accent{color:var(--orange-deep)}
+  .section-head p{margin-top:.7rem;color:var(--muted);font-size:1.03rem}
+
+  /* Catálogo */
+  .catalog-tools{display:flex;flex-wrap:wrap;gap:.9rem;align-items:center;margin-bottom:1.2rem}
+  .search{position:relative;flex:1 1 260px;max-width:420px}
+  .search .icon{position:absolute;left:.95rem;top:50%;transform:translateY(-50%);color:var(--muted);width:1.15em;height:1.15em}
+  .search input{
+    width:100%;padding:.8rem 1rem .8rem 2.7rem;border-radius:999px;min-height:48px;
+    border:2px solid var(--line);background:var(--surface);color:var(--ink);font-size:1rem;
+  }
+  .search input::placeholder{color:var(--muted)}
+  .search input:focus{border-color:var(--green-bright);outline:none}
+  .result-count{font-weight:700;color:var(--muted);font-size:.92rem}
+  .filters{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.8rem}
+  .filter-btn{
+    border:2px solid var(--line);background:var(--surface);color:var(--ink);
+    border-radius:999px;padding:.55rem 1.05rem;font-weight:800;font-size:.92rem;cursor:pointer;
+    display:inline-flex;align-items:center;gap:.45rem;min-height:44px;
+    transition:background .15s ease,border-color .15s ease,color .15s ease;
+  }
+  .filter-btn .icon{width:1.1em;height:1.1em}
+  .filter-btn:hover{border-color:var(--green-bright)}
+  .filter-btn[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.15rem}
+  .card{
+    background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);
+    padding:1.25rem;display:flex;flex-direction:column;gap:.55rem;
+    transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--green-bright) 55%,var(--line))}
+  .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:.8rem}
+  .card-ico{
+    width:56px;height:56px;border-radius:17px;display:grid;place-items:center;flex:none;
+    background:var(--bg-soft);color:var(--green);
+  }
+  .card-ico svg{width:31px;height:31px}
+  .card:nth-child(3n+2) .card-ico{background:var(--orange-soft);color:var(--orange-deep)}
+  .card-cat{
+    font-size:.74rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
+    color:var(--orange-deep);background:var(--orange-soft);border-radius:999px;padding:.28rem .65rem;
+    text-align:center;
+  }
+  .card h3{font-size:1.13rem;font-weight:700}
+  .card p{color:var(--muted);font-size:.94rem;flex:1}
+  .card-foot{display:flex;align-items:center;justify-content:space-between;gap:.8rem;margin-top:.45rem;flex-wrap:wrap}
+  .price-note{font-size:.85rem;font-weight:700;color:var(--green);display:inline-flex;gap:.35rem;align-items:center}
+  .price-note .icon{width:1.05em;height:1.05em}
+  .card .btn-whats{box-shadow:none}
+  .empty{
+    display:none;text-align:center;padding:3rem 1.5rem;background:var(--surface);
+    border:2px dashed var(--line);border-radius:var(--radius);color:var(--muted);
+  }
+  .empty.show{display:block}
+  .empty h3{color:var(--ink);font-size:1.25rem;margin-bottom:.5rem}
+  .catalog-note{margin-top:1.4rem;font-size:.9rem;color:var(--muted);display:flex;gap:.5rem;align-items:flex-start}
+  .catalog-note .icon{color:var(--orange-deep);margin-top:.15rem}
+
+  /* Diferenciais + como pedir */
+  .band{background:var(--surface-2);border-block:1.5px solid var(--line)}
+  .perks{display:grid;grid-template-columns:repeat(3,1fr);gap:1.15rem}
+  .perk{
+    background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:1.5rem;
+  }
+  .perk .card-ico{margin-bottom:1rem}
+  .perk h3{font-size:1.2rem;margin-bottom:.5rem}
+  .perk p{color:var(--muted);font-size:.97rem}
+  .perk .big{font-family:"Bricolage Grotesque",sans-serif;font-size:2.3rem;font-weight:800;color:var(--orange-deep);line-height:1}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.15rem;margin-top:1.15rem}
+  .step{
+    display:flex;gap:1rem;align-items:flex-start;padding:1.3rem;border-radius:var(--radius);
+    background:var(--green-deep);color:#eaf6e6;
+  }
+  .step-num{
+    width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;
+    background:var(--orange);color:#fff;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.1rem;
+  }
+  .step h3{font-size:1.05rem;color:#fff;margin-bottom:.3rem}
+  .step p{font-size:.92rem;color:#c4dec6}
+
+  /* Horários e endereço */
+  .visit{display:grid;grid-template-columns:1fr 1fr;gap:1.15rem;align-items:stretch}
+  .panel{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:1.6rem}
+  .panel h3{font-size:1.35rem;display:flex;align-items:center;gap:.6rem;margin-bottom:1.1rem}
+  .panel h3 .icon{color:var(--orange-deep);width:1.15em;height:1.15em}
+  .status{
+    display:inline-flex;align-items:center;gap:.5rem;font-weight:800;font-size:.9rem;
+    border-radius:999px;padding:.4rem .9rem;margin-bottom:1.1rem;background:var(--bg-soft);color:var(--green);
+  }
+  .status .dot{width:9px;height:9px;border-radius:50%;background:var(--green-bright)}
+  .status.closed{background:var(--orange-soft);color:var(--orange-deep)}
+  .status.closed .dot{background:var(--orange)}
+  table.hours{width:100%;border-collapse:collapse;font-size:.98rem}
+  table.hours td{padding:.6rem 0;border-bottom:1px solid var(--line)}
+  table.hours tr:last-child td{border-bottom:0}
+  table.hours td:last-child{text-align:right;font-weight:800}
+  table.hours tr.today td{color:var(--green)}
+  table.hours .closed-day{color:var(--orange-deep)}
+  .address{font-size:1.08rem;font-weight:700;line-height:1.5}
+  .address span{display:block;color:var(--muted);font-weight:600;font-size:.95rem}
+  .panel-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.3rem}
+  .contact-list{list-style:none;padding:0;margin:1.2rem 0 0;display:grid;gap:.55rem}
+  .contact-list a{
+    display:inline-flex;align-items:center;gap:.55rem;font-weight:700;text-decoration:none;
+    padding:.45rem 0;min-height:40px;
+  }
+  .contact-list a:hover{color:var(--green)}
+  .contact-list .icon{color:var(--orange-deep)}
+
+  /* Rodapé */
+  footer{background:var(--green-deep);color:#d9ecd4;margin-top:1rem}
+  .footer-inner{
+    display:flex;flex-wrap:wrap;gap:1.6rem;align-items:flex-start;justify-content:space-between;
+    padding:2.4rem 0 2rem;
+  }
+  .footer-brand .brand-name{color:#fff;font-size:1.3rem}
+  .footer-brand p{color:#a9cba6;font-size:.93rem;margin-top:.35rem;max-width:22rem}
+  .footer-col h4{margin:0 0 .7rem;font-family:"Bricolage Grotesque",sans-serif;color:#fff;font-size:1rem}
+  .footer-col ul{list-style:none;padding:0;margin:0;display:grid;gap:.35rem;font-size:.93rem}
+  .footer-col a{text-decoration:none;display:inline-flex;padding:.3rem 0;min-height:36px;align-items:center}
+  .footer-col a:hover{color:#ffb37a}
+  .footer-bottom{
+    border-top:1px solid rgba(255,255,255,.16);padding:1.1rem 0 1.4rem;
+    font-size:.85rem;color:#9dbf9c;display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;justify-content:space-between;
+  }
+
+  /* Botão fixo mobile */
+  .sticky-whats{display:none}
+  @media (max-width:760px){
+    .sticky-whats{
+      display:flex;position:fixed;left:1rem;right:1rem;z-index:50;
+      bottom:calc(1rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    }
+    .sticky-whats a{flex:1;font-size:1.05rem;padding:1rem;box-shadow:0 16px 34px rgba(217,84,13,.45)}
+    body{padding-bottom:calc(6.2rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  }
+
+  @media (max-width:960px){
+    nav.main{display:none}
+    .hero-grid{grid-template-columns:1fr;padding:2.4rem 0 3rem;gap:2rem}
+    .hero-art{min-height:390px}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .perks,.steps{grid-template-columns:1fr}
+    .visit{grid-template-columns:1fr}
+  }
+  @media (max-width:600px){
+    .wrap{width:calc(100% - 2rem)}
+    header .btn-whats span{display:none}
+    header .btn-whats{padding:.6rem .85rem}
+    .brand-sub{display:none}
+    .hero h1{font-size:2.55rem}
+    .hero-ctas .btn{flex:1 1 100%}
+    .hero-art{min-height:430px}
+    .art-card{max-width:235px;padding:.8rem .9rem}
+    .art-card.a{top:22px;left:18px}
+    .art-card.b{top:150px;right:16px}
+    .art-card.c{bottom:78px;left:18px}
+    .art-slogan{right:20px;bottom:22px}
+    .grid{grid-template-columns:1fr}
+    section.block{padding:2.7rem 0}
+    .hero-badge{border-radius:18px}
+    .filter-btn{padding:.5rem .85rem;font-size:.88rem}
+    .card-foot .btn{flex:1}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+  }
+</style>
+</head>
+<body>
+
+<!-- Ícones (desenho próprio, traço simples) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-paw" viewBox="0 0 24 24">
+      <ellipse cx="5.2" cy="10.2" rx="1.9" ry="2.4" transform="rotate(-18 5.2 10.2)"/>
+      <ellipse cx="9.4" cy="6.4" rx="2" ry="2.6" transform="rotate(-6 9.4 6.4)"/>
+      <ellipse cx="14.6" cy="6.4" rx="2" ry="2.6" transform="rotate(6 14.6 6.4)"/>
+      <ellipse cx="18.8" cy="10.2" rx="1.9" ry="2.4" transform="rotate(18 18.8 10.2)"/>
+      <path d="M12 11.4c3 0 5.6 2.5 5.6 5 0 1.8-1.4 2.9-3.2 2.9-1 0-1.5-.4-2.4-.4s-1.4.4-2.4.4c-1.8 0-3.2-1.1-3.2-2.9 0-2.5 2.6-5 5.6-5Z"/>
+    </symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24">
+      <path d="M5 19C5 10 11 4.5 20 4c.5 9-5 15-13.5 15"/>
+      <path d="M5 19c2.5-5.5 6.5-9.5 11.5-11.5"/>
+    </symbol>
+    <symbol id="i-bone" viewBox="0 0 24 24">
+      <path d="M7.2 10.2a2.6 2.6 0 1 1 2.9-4.4l4 4a2.6 2.6 0 1 1 4.4 2.9 2.6 2.6 0 1 1-2.9 4.4l-4-4a2.6 2.6 0 1 1-4.4-2.9Z"/>
+    </symbol>
+    <symbol id="i-cat" viewBox="0 0 24 24">
+      <path d="M5 10.5 4 4.8l4.6 2.6a8.5 8.5 0 0 1 6.8 0L20 4.8l-1 5.7a7.5 7.5 0 1 1-14 0Z"/>
+      <path d="M9 14.2h.01M15 14.2h.01M11 17.2c.6.5 1.4.5 2 0"/>
+    </symbol>
+    <symbol id="i-bird" viewBox="0 0 24 24">
+      <path d="M4 20c6 .8 12.5-3.6 13.6-11l2.4-1.6-2.9-.9C16.2 4.6 14.4 3.6 12.3 4 8.4 4.8 6 8.6 6.4 13L4 15.5l2.7.4C6.4 17.4 5.2 18.9 4 20Z"/>
+      <path d="M14.8 7.6h.01M8.5 12.5c1.8-.4 3.6.2 4.8 1.6"/>
+    </symbol>
+    <symbol id="i-sprout" viewBox="0 0 24 24">
+      <path d="M12 21v-8"/>
+      <path d="M12 13c0-3.4-2.6-5.5-7-5.5 0 4.4 2.4 6.5 7 5.5Z"/>
+      <path d="M12 11c0-3.4 2.6-5.5 7-5.5 0 4.4-2.4 6.5-7 5.5Z"/>
+    </symbol>
+    <symbol id="i-wheat" viewBox="0 0 24 24">
+      <path d="M12 21V9"/>
+      <path d="M12 9C12 6 10.4 4 7.5 3.5c-.4 3 .8 5 4.5 5.5Z"/>
+      <path d="M12 9c0-3 1.6-5 4.5-5.5.4 3-.8 5-4.5 5.5Z"/>
+      <path d="M12 14.5c0-3-1.6-5-4.5-5.5-.4 3 .8 5 4.5 5.5Z"/>
+      <path d="M12 14.5c0-3 1.6-5 4.5-5.5.4 3-.8 5-4.5 5.5Z"/>
+    </symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24">
+      <path d="M6 3.5h12l1.2 13.5a2.5 2.5 0 0 1-2.5 2.7H7.3A2.5 2.5 0 0 1 4.8 17L6 3.5Z"/>
+      <path d="M8.5 9.5h7M9.5 13.5h5"/>
+    </symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24">
+      <path d="M21 11.8a8.6 8.6 0 0 1-12.7 7.6L3.5 21l1.7-4.6A8.6 8.6 0 1 1 21 11.8Z"/>
+      <path d="M8.5 10.5h7M8.5 13.8h4.5"/>
+    </symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24">
+      <path d="M3.5 12.6v-9.1h9.1L21 11.9a2 2 0 0 1 0 2.8l-6.3 6.3a2 2 0 0 1-2.8 0L3.5 12.6Z"/>
+      <path d="M8 8h.01"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24">
+      <path d="M12 21.5S5 15.8 5 9.8a7 7 0 0 1 14 0c0 6-7 11.7-7 11.7Z"/>
+      <circle cx="12" cy="9.8" r="2.6"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M4 12h15M13.5 5.5 20 12l-6.5 6.5"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="m4.5 12.5 5 5 10-11"/>
+    </symbol>
+    <symbol id="i-insta" viewBox="0 0 24 24">
+      <rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/>
+      <circle cx="12" cy="12" r="3.8"/><path d="M17.2 6.8h.01"/>
+    </symbol>
+    <symbol id="i-info" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 7.8h.01"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="preview-bar">Prévia de catálogo online — <strong>exemplo demonstrativo</strong>, não é o site oficial da loja.</div>
+
+<header class="site">
+  <div class="wrap site-inner">
+    <a class="brand" href="#inicio" aria-label="Agroshop Aventureiro — início">
+      <span class="brand-mark"><svg aria-hidden="true"><use href="#i-paw"/></svg></span>
+      <span>
+        <span class="brand-name">Agroshop <span>Aventureiro</span></span><br />
+        <span class="brand-sub">Cuidar é nossa natureza</span>
+      </span>
+    </a>
+    <nav class="main" aria-label="Navegação principal">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#diferenciais">Diferenciais</a>
+      <a href="#horarios">Horários</a>
+      <a href="#como-chegar">Como chegar</a>
+    </nav>
+    <a class="btn btn-whats" href="https://wa.me/5547999951029?text=Ol%C3%A1%2C%20Agroshop%20Aventureiro!%20Vim%20pelo%20cat%C3%A1logo%20online%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener">
+      <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span>Pedir no WhatsApp</span>
+    </a>
+  </div>
+</header>
+
+<main id="inicio">
+  <!-- Hero -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="hero-badge"><span class="dot" aria-hidden="true"></span> Loja pet e agropecuária no Aventureiro, Joinville/SC</span>
+        <h1>Tudo para o seu <span class="accent">pet</span> e <span class="leaf-word">jardim</span>, num lugar só.</h1>
+        <p class="hero-lead">Rações a granel, produtos para cães, gatos, aves e peixes, plantas e itens de agropecuária. <strong>Escolha no catálogo e peça direto no WhatsApp</strong> — sem sair de casa.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-whats" href="https://wa.me/5547999951029?text=Ol%C3%A1%2C%20Agroshop%20Aventureiro!%20Vim%20pelo%20cat%C3%A1logo%20online%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg> Pedir no WhatsApp
+          </a>
+          <a class="btn btn-ghost" href="#catalogo">Ver o catálogo <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <ul class="hero-facts">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg> Mais de 20 tipos de ração a granel</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> Seg a sex, 8h–19h · Sáb, 8h–18h</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Rua Antônio Jorge Cecyn, 714</li>
+        </ul>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <svg class="rings" viewBox="0 0 600 460" preserveAspectRatio="xMidYMid slice">
+          <circle cx="500" cy="60" r="150" fill="none" stroke="#fff" stroke-width="1.5"/>
+          <circle cx="500" cy="60" r="105" fill="none" stroke="#fff" stroke-width="1.5"/>
+          <circle cx="70" cy="420" r="130" fill="none" stroke="#fff" stroke-width="1.5"/>
+          <circle cx="70" cy="420" r="88" fill="none" stroke="#fff" stroke-width="1.5"/>
+        </svg>
+        <svg class="big-paw"><use href="#i-paw"/></svg>
+        <div class="art-card a">
+          <span class="art-ico"><svg><use href="#i-scale"/></svg></span>
+          <span><h3>Ração a granel</h3><p>Mais de 20 tipos: leve só a quantidade que precisa.</p></span>
+        </div>
+        <div class="art-card b green">
+          <span class="art-ico"><svg><use href="#i-sprout"/></svg></span>
+          <span><h3>Jardim e plantas</h3><p>Mudas, terra, vasos e tudo para cuidar do verde.</p></span>
+        </div>
+        <div class="art-card c">
+          <span class="art-ico"><svg><use href="#i-cat"/></svg></span>
+          <span><h3>Cães e gatos</h3><p>Alimentação, higiene, brinquedos e acessórios.</p></span>
+        </div>
+        <p class="art-slogan">Cuidar é nossa natureza<span>Agroshop Aventureiro · Joinville/SC</span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Catálogo -->
+  <section class="block" id="catalogo">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Catálogo da <span class="accent">loja</span></h2>
+        <p>Navegue pelas categorias ou busque pelo que você precisa. Achou? Toque em “Pedir” e a conversa já abre no WhatsApp com o item escolhido.</p>
+      </div>
+
+      <div class="catalog-tools">
+        <div class="search">
+          <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+          <input id="search" type="search" placeholder="Buscar no catálogo… ex.: ração, areia, muda" aria-label="Buscar no catálogo" />
+        </div>
+        <span class="result-count" id="result-count" role="status"></span>
+      </div>
+
+      <div class="filters" id="filters" role="group" aria-label="Filtrar por categoria"></div>
+
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="empty">
+        <h3>Nada por aqui com esse nome</h3>
+        <p>Tente outra palavra ou chame a gente no WhatsApp — a loja tem muito mais itens do que cabe nesta prévia.</p>
+        <p style="margin-top:1.1rem"><a class="btn btn-whats btn-small" href="https://wa.me/5547999951029?text=Ol%C3%A1%2C%20Agroshop%20Aventureiro!%20Estou%20procurando%20um%20item%20e%20n%C3%A3o%20achei%20no%20cat%C3%A1logo.%20Podem%20me%20ajudar%3F" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg> Perguntar no WhatsApp</a></p>
+      </div>
+
+      <p class="catalog-note">
+        <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+        <span>Itens de exemplo para demonstrar o catálogo. Preços e disponibilidade são confirmados na hora, direto com a equipe pelo WhatsApp.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- Diferenciais -->
+  <section class="block band" id="diferenciais">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Por que comprar <span class="accent">aqui</span></h2>
+        <p>Tradição de bairro, variedade de verdade e atendimento de quem conhece o seu pet pelo nome.</p>
+      </div>
+      <div class="perks">
+        <article class="perk">
+          <span class="big">+20</span>
+          <h3 style="margin-top:.6rem">Tipos de ração a granel</h3>
+          <p>Para cães e gatos de todas as idades e tamanhos. Você leva só a quantidade que precisa, sempre fresquinha.</p>
+        </article>
+        <article class="perk">
+          <span class="card-ico"><svg aria-hidden="true"><use href="#i-chat"/></svg></span>
+          <h3>Atendimento próximo</h3>
+          <p>Dúvida sobre ração, planta ou remédio? Chama no WhatsApp ou passa na loja: a equipe ajuda você a escolher certo.</p>
+        </article>
+        <article class="perk">
+          <span class="card-ico"><svg aria-hidden="true"><use href="#i-tag"/></svg></span>
+          <h3>Preço justo</h3>
+          <p>Produto bom com preço que cabe no bolso — do pet ao jardim, sem você precisar atravessar a cidade.</p>
+        </article>
+      </div>
+
+      <div class="steps" aria-label="Como pedir">
+        <div class="step">
+          <span class="step-num">1</span>
+          <div><h3>Escolha no catálogo</h3><p>Navegue pelas categorias e encontre o que seu pet ou jardim precisa.</p></div>
+        </div>
+        <div class="step">
+          <span class="step-num">2</span>
+          <div><h3>Chame no WhatsApp</h3><p>Toque em “Pedir” e a mensagem já vai pronta, com o item escolhido.</p></div>
+        </div>
+        <div class="step">
+          <span class="step-num">3</span>
+          <div><h3>Confirme com a equipe</h3><p>Preço, disponibilidade e a melhor forma de receber, direto com a loja.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Horários e endereço -->
+  <section class="block" id="horarios">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Horários e <span class="accent">endereço</span></h2>
+        <p>Estamos no coração do Aventureiro, em Joinville. Passa aqui ou chama no WhatsApp.</p>
+      </div>
+      <div class="visit">
+        <div class="panel">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> Horário de funcionamento</h3>
+          <span class="status" id="open-status"><span class="dot" aria-hidden="true"></span><span id="open-status-text">Conferindo o horário…</span></span>
+          <table class="hours" aria-label="Horários da loja">
+            <tbody id="hours-body">
+              <tr data-day="1"><td>Segunda-feira</td><td>8h às 19h</td></tr>
+              <tr data-day="2"><td>Terça-feira</td><td>8h às 19h</td></tr>
+              <tr data-day="3"><td>Quarta-feira</td><td>8h às 19h</td></tr>
+              <tr data-day="4"><td>Quinta-feira</td><td>8h às 19h</td></tr>
+              <tr data-day="5"><td>Sexta-feira</td><td>8h às 19h</td></tr>
+              <tr data-day="6"><td>Sábado</td><td>8h às 18h</td></tr>
+              <tr data-day="0"><td>Domingo</td><td class="closed-day">Fechado</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="panel" id="como-chegar">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Como chegar</h3>
+          <p class="address">Rua Antônio Jorge Cecyn, 714<span>Bairro Aventureiro · Joinville/SC</span></p>
+          <div class="panel-actions">
+            <a class="btn btn-whats btn-small" href="https://www.google.com/maps/search/?api=1&query=Agroshop+Aventureiro+Rua+Ant%C3%B4nio+Jorge+Cecyn+714+Aventureiro+Joinville+SC" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Abrir no mapa
+            </a>
+            <a class="btn btn-ghost btn-small" href="https://wa.me/5547999951029?text=Ol%C3%A1%2C%20Agroshop%20Aventureiro!%20Quero%20informa%C3%A7%C3%B5es%20sobre%20um%20produto." target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg> Falar com a loja
+            </a>
+          </div>
+          <ul class="contact-list">
+            <li><a href="https://wa.me/5547999951029" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg> WhatsApp: (47) 99995-1029</a></li>
+            <li><a href="https://www.instagram.com/agroshopaventureiro/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-insta"/></svg> Instagram: @agroshopaventureiro</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <p class="brand-name">Agroshop <span style="color:#ffb37a">Aventureiro</span></p>
+        <p>Tudo para o seu pet e jardim. Cuidar é nossa natureza.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Catálogo</h4>
+        <ul>
+          <li><a href="#catalogo">Rações a granel</a></li>
+          <li><a href="#catalogo">Cães e gatos</a></li>
+          <li><a href="#catalogo">Aves e peixes</a></li>
+          <li><a href="#catalogo">Jardim e agropecuária</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>A loja</h4>
+        <ul>
+          <li><a href="#diferenciais">Diferenciais</a></li>
+          <li><a href="#horarios">Horários</a></li>
+          <li><a href="#como-chegar">Como chegar</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="https://wa.me/5547999951029" target="_blank" rel="noopener">(47) 99995-1029</a></li>
+          <li><a href="https://www.instagram.com/agroshopaventureiro/" target="_blank" rel="noopener">@agroshopaventureiro</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&query=Agroshop+Aventureiro+Rua+Ant%C3%B4nio+Jorge+Cecyn+714+Aventureiro+Joinville+SC" target="_blank" rel="noopener">Rua Antônio Jorge Cecyn, 714</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Agroshop Aventureiro · Aventureiro, Joinville/SC</span>
+      <span>Prévia demonstrativa de catálogo online — não é o site oficial da loja.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky-whats">
+  <a class="btn btn-whats" href="https://wa.me/5547999951029?text=Ol%C3%A1%2C%20Agroshop%20Aventureiro!%20Vim%20pelo%20cat%C3%A1logo%20online%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener">
+    <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg> Pedir no WhatsApp
+  </a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var WHATS = "5547999951029";
+
+  var CATEGORIES = [
+    { id:"todos",    label:"Todos",               icon:"i-paw" },
+    { id:"granel",   label:"Rações a granel",     icon:"i-scale" },
+    { id:"caes",     label:"Cães",                icon:"i-bone" },
+    { id:"gatos",    label:"Gatos",               icon:"i-cat" },
+    { id:"aves",     label:"Aves e peixes",       icon:"i-bird" },
+    { id:"jardim",   label:"Jardim e plantas",    icon:"i-sprout" },
+    { id:"agro",     label:"Agropecuária",        icon:"i-wheat" }
+  ];
+
+  var PRODUCTS = [
+    { cat:"granel", name:"Ração para cães adultos", desc:"Opções premium e econômicas a granel, para raças pequenas, médias e grandes. Leve a quantidade exata que precisa." },
+    { cat:"granel", name:"Ração para filhotes", desc:"Alimento completo para a fase de crescimento, vendido a granel para você testar sem comprar o pacote inteiro." },
+    { cat:"granel", name:"Ração para gatos castrados", desc:"Fórmulas com controle de peso e saúde urinária, entre os mais de 20 tipos de ração a granel da loja." },
+    { cat:"caes", name:"Coleiras, guias e peitorais", desc:"Tamanhos e modelos para passeio seguro, do filhote ao cão de grande porte." },
+    { cat:"caes", name:"Brinquedos e mordedores", desc:"Bolinhas, cordas e mordedores para gastar energia e cuidar dos dentinhos." },
+    { cat:"caes", name:"Shampoo e higiene", desc:"Shampoos, condicionadores e itens de cuidado para banho em casa." },
+    { cat:"gatos", name:"Areia higiênica", desc:"Areias que controlam o odor e facilitam a limpeza da caixinha no dia a dia." },
+    { cat:"gatos", name:"Sachês e petiscos", desc:"Alimento úmido e petiscos para variar o cardápio e agradar o bichano." },
+    { cat:"gatos", name:"Arranhadores e brinquedos", desc:"Arranhadores, varinhas e ratinhos para o gato se exercitar e não atacar o sofá." },
+    { cat:"aves", name:"Mistura de sementes", desc:"Sementes selecionadas para calopsitas, periquitos, canários e outras aves." },
+    { cat:"aves", name:"Ração para peixes ornamentais", desc:"Flocos e granulados para aquários de água doce, em vários tamanhos de embalagem." },
+    { cat:"aves", name:"Acessórios para gaiolas e aquários", desc:"Bebedouros, comedouros, filtros e itens de manutenção para aves e peixes." },
+    { cat:"jardim", name:"Mudas e plantas ornamentais", desc:"Mudas para horta, flores para o quintal e plantas para deixar a casa mais verde." },
+    { cat:"jardim", name:"Terra, substrato e adubo", desc:"Tudo para preparar o solo e nutrir plantas, hortas e gramados." },
+    { cat:"jardim", name:"Vasos e ferramentas de jardim", desc:"Vasos de vários tamanhos e ferramentas para plantar, podar e cuidar." },
+    { cat:"agro", name:"Sementes para plantio", desc:"Sementes de hortaliças e temperos para quem planta em casa ou no sítio." },
+    { cat:"agro", name:"Insumos para horta e pomar", desc:"Produtos para cuidar da horta e das frutíferas durante o ano todo." },
+    { cat:"agro", name:"Utensílios para o campo", desc:"Itens práticos para o dia a dia de quem trabalha com a terra e os animais." }
+  ];
+
+  var catLabel = {}, catIcon = {};
+  CATEGORIES.forEach(function(c){ catLabel[c.id] = c.label; catIcon[c.id] = c.icon; });
+
+  var grid = document.getElementById("grid");
+  var filtersEl = document.getElementById("filters");
+  var searchEl = document.getElementById("search");
+  var countEl = document.getElementById("result-count");
+  var emptyEl = document.getElementById("empty");
+  var activeCat = "todos";
+
+  function normalize(s){
+    return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  }
+  function whatsLink(productName){
+    var msg = "Olá, Agroshop Aventureiro! Vim pelo catálogo online e quero saber o preço e a disponibilidade de: " + productName + ".";
+    return "https://wa.me/" + WHATS + "?text=" + encodeURIComponent(msg);
+  }
+  function icon(id, cls){
+    return '<svg class="' + (cls || "icon") + '" aria-hidden="true"><use href="#' + id + '"/></svg>';
+  }
+
+  // Botões de filtro
+  CATEGORIES.forEach(function(c){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "filter-btn";
+    b.dataset.cat = c.id;
+    b.setAttribute("aria-pressed", c.id === activeCat ? "true" : "false");
+    b.innerHTML = icon(c.icon) + "<span>" + c.label + "</span>";
+    b.addEventListener("click", function(){
+      activeCat = c.id;
+      var btns = filtersEl.querySelectorAll(".filter-btn");
+      btns.forEach(function(x){ x.setAttribute("aria-pressed", x.dataset.cat === activeCat ? "true" : "false"); });
+      render();
+    });
+    filtersEl.appendChild(b);
+  });
+
+  function render(){
+    var q = normalize(searchEl.value.trim());
+    var items = PRODUCTS.filter(function(p){
+      var inCat = activeCat === "todos" || p.cat === activeCat;
+      var inSearch = !q || normalize(p.name + " " + p.desc + " " + catLabel[p.cat]).indexOf(q) !== -1;
+      return inCat && inSearch;
+    });
+
+    grid.innerHTML = items.map(function(p){
+      return '<article class="card">' +
+        '<div class="card-top">' +
+          '<span class="card-ico">' + icon(catIcon[p.cat], "") + '</span>' +
+          '<span class="card-cat">' + catLabel[p.cat] + '</span>' +
+        '</div>' +
+        '<h3>' + p.name + '</h3>' +
+        '<p>' + p.desc + '</p>' +
+        '<div class="card-foot">' +
+          '<span class="price-note">' + icon("i-tag") + 'Consultar no WhatsApp</span>' +
+          '<a class="btn btn-whats btn-small" target="_blank" rel="noopener" href="' + whatsLink(p.name) + '">' +
+            icon("i-chat") + 'Pedir</a>' +
+        '</div>' +
+      '</article>';
+    }).join("");
+
+    emptyEl.classList.toggle("show", items.length === 0);
+    grid.style.display = items.length === 0 ? "none" : "";
+    countEl.textContent = items.length === 1
+      ? "1 item no catálogo"
+      : items.length + " itens no catálogo";
+  }
+
+  searchEl.addEventListener("input", render);
+  render();
+
+  // Status aberto/fechado no fuso de Joinville (America/Sao_Paulo)
+  var HOURS = { 0:null, 1:[8,19], 2:[8,19], 3:[8,19], 4:[8,19], 5:[8,19], 6:[8,18] };
+  var DAY_NAMES = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
+  function updateStatus(){
+    var now = new Date(new Date().toLocaleString("en-US", { timeZone:"America/Sao_Paulo" }));
+    var day = now.getDay();
+    var hour = now.getHours() + now.getMinutes() / 60;
+    var today = HOURS[day];
+    var statusEl = document.getElementById("open-status");
+    var textEl = document.getElementById("open-status-text");
+
+    var rows = document.querySelectorAll("#hours-body tr");
+    rows.forEach(function(r){ r.classList.toggle("today", Number(r.dataset.day) === day); });
+
+    if (today && hour >= today[0] && hour < today[1]) {
+      statusEl.classList.remove("closed");
+      textEl.textContent = "Aberto agora · fecha às " + today[1] + "h";
+      return;
+    }
+    statusEl.classList.add("closed");
+    if (today && hour < today[0]) {
+      textEl.textContent = "Fechado agora · abre hoje às " + today[0] + "h";
+      return;
+    }
+    for (var i = 1; i <= 7; i++) {
+      var next = (day + i) % 7;
+      if (HOURS[next]) {
+        var when = i === 1 ? "amanhã" : DAY_NAMES[next];
+        textEl.textContent = "Fechado agora · abre " + when + " às " + HOURS[next][0] + "h";
+        return;
+      }
+    }
+  }
+  updateStatus();
+  setInterval(updateStatus, 60000);
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
